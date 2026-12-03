@@ -40,11 +40,10 @@ impl Waypoint {
 
 fn main() -> std::io::Result<()> {
     let content = fs::read_to_string("input.txt")?;
-    let mut orders = content.chars();
 
-    let mut current_state = Waypoint::from_char(orders.next().unwrap()).unwrap();
+    let mut current_state = Waypoint::Red;
     let mut dist: u32 = 0;
-    for char in orders {
+    for char in content.chars() {
         let next = Waypoint::from_char(char);
         if next == None {
             continue;
